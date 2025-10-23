@@ -8,7 +8,11 @@ import {
   Tag,
   TrendingUp,
   Sparkles,
-  X
+  X,
+  Plus,
+  Minus,
+  Trash2,
+  MessageCircle
 } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
@@ -29,11 +33,15 @@ import {
   seasonalSpecials,
   popularProducts,
   addToCart,
-  getCart
+  getCart,
+  storeInfo,
+  removeFromCart,
+  updateCartQuantity,
+  getCartTotal
 } from '../mock';
 import { toast } from 'sonner';
 
-const OurFruits = () => {
+const OurFruits = ({ isCartOpen, setIsCartOpen }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [priceRange, setPriceRange] = useState([0, 500]);
