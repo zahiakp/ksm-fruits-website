@@ -63,6 +63,39 @@ const OurFruits = ({ isCartOpen, setIsCartOpen }) => {
     toast.success(`${product.name} added to cart!`);
   };
 
+  const handleRemoveFromCart = (productId) => {
+    const updatedCart = removeFromCart(productId);
+    setCart(updatedCart);
+    window.dispatchEvent(new Event('cartUpdated'));
+    toast.success('Item removed from cart');
+  };
+
+  const handleUpdateQuantity = (productId, newQuantity) => {
+    if (newQuantity < 1) {
+      handleRemoveFromCart(productId);
+      return;
+    }
+    const updatedCart = updateCartQuantity(productId, newQuantity);
+    setCart(updatedCart);
+    window.dispatchEvent(new Event('cartUpdated'));
+  };
+
+  const handleWhatsAppOrder = () => {
+    if (cart.length === 0) {
+      toast.error('Your cart is empty!');
+      return;
+    }
+
+    let message = `Hello! I'd like to order the following items:\n\n`;
+    cart.forEach((item) => {
+      message += `• ${item.name} - ${item.quantity} ${item.unit} @ ₹${item.price}/${item.unit} = ₹${item.price * item.quantity}\n`;
+    });
+    message += `\nTotal: ₹${getCartTotal()}\n\nThank you!`;
+
+    const whatsappUrl = `https://wa.me/${storeInfo.whatsapp}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
+  };
+
   const filteredProducts = useMemo(() => {
     let products = [...allProducts];
 
