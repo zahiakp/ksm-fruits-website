@@ -78,7 +78,7 @@ const Header = ({ onCartClick }) => {
               Home
             </button>
             <button
-              onClick={() => scrollToSection('products')}
+              onClick={() => navigateToPage('/our-fruits')}
               className="text-gray-700 hover:text-[#285430] transition-colors duration-200 font-medium"
             >
               Our Fruits
