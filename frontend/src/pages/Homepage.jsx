@@ -159,6 +159,19 @@ const Homepage = ({ isCartOpen, setIsCartOpen }) => {
               </div>
             ))}
           </div>
+
+          {/* View All Button */}
+          <div className="text-center mt-12">
+            <Button
+              onClick={() => window.location.href = '/our-fruits'}
+              size="lg"
+              variant="outline"
+              className="border-[#285430] text-[#285430] hover:bg-[#285430] hover:text-white rounded-full px-8 py-6 text-lg font-semibold transition-all duration-300"
+            >
+              View All Fruits
+              <ChevronRight className="ml-2" size={20} />
+            </Button>
+          </div>
         </div>
       </section>
 
